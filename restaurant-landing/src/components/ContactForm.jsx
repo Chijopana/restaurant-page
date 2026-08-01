@@ -2,72 +2,95 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { motion } from "framer-motion";
+import { FaCheckCircle } from "react-icons/fa";
 
 const schema = yup.object().shape({
   name: yup.string().required("Nombre obligatorio"),
   email: yup.string().email("Email inválido").required("Email obligatorio"),
-  message: yup.string().required("Mensaje obligatorio"),
+  message: yup.string().required("Mensaje obligatorio").max(500, "Máximo 500 caracteres"),
 });
 
-export default function ContactForm() {
-  const { register, handleSubmit, formState: { errors, isSubmitSuccessful }, reset } = useForm({
-    resolver: yupResolver(schema),
-  });
+const inputClass =
+  "w-full border border-[#1c1410]/15 focus:border-[#a3341f] focus:ring-2 focus:ring-[#a3341f]/15 rounded-xl px-4 py-3 text-[#1c1410] transition-all duration-200 placeholder:text-[#1c1410]/35 outline-none bg-[#f8f1e3]";
 
-  const onSubmit = data => {
+export default function ContactForm() {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitSuccessful },
+    reset,
+  } = useForm({ resolver: yupResolver(schema) });
+
+  const message = watch("message") || "";
+
+  const onSubmit = (data) => {
     console.log(data);
-    alert("¡Mensaje enviado! Gracias.");
-    reset();
   };
+
+  if (isSubmitSuccessful) {
+    return (
+      <motion.div
+        className="flex flex-col items-center text-center py-10"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        <FaCheckCircle className="text-[#a3341f] text-5xl mb-4" />
+        <h3 className="font-display text-2xl font-medium text-[#1c1410] mb-2">
+          ¡Mensaje enviado!
+        </h3>
+        <p className="text-[#1c1410]/60 text-sm mb-6 max-w-xs">
+          Te responderemos lo antes posible.
+        </p>
+        <button
+          onClick={() => reset()}
+          className="text-sm font-medium text-[#a3341f] hover:underline"
+        >
+          Enviar otro mensaje
+        </button>
+      </motion.div>
+    );
+  }
 
   return (
     <motion.form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 max-w-lg mx-auto p-8 bg-gradient-to-br from-orange-100 to-yellow-50 rounded-2xl shadow-2xl border border-orange-200"
+      className="flex flex-col gap-4"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      <input
-        {...register("name")}
-        placeholder="Nombre"
-        className="border-2 border-orange-300 focus:border-red-500 focus:ring-2 focus:ring-red-300 rounded-xl p-3 transition-all duration-300 placeholder:text-gray-400"
-      />
-      <p className="text-red-600 text-sm">{errors.name?.message}</p>
+      <div>
+        <input {...register("name")} placeholder="Nombre" className={inputClass} />
+        {errors.name && <p className="text-[#a3341f] text-xs mt-1.5">{errors.name.message}</p>}
+      </div>
 
-      <input
-        {...register("email")}
-        type="email"
-        placeholder="Email"
-        className="border-2 border-orange-300 focus:border-red-500 focus:ring-2 focus:ring-red-300 rounded-xl p-3 transition-all duration-300 placeholder:text-gray-400"
-      />
-      <p className="text-red-600 text-sm">{errors.email?.message}</p>
+      <div>
+        <input {...register("email")} type="email" placeholder="Email" className={inputClass} />
+        {errors.email && <p className="text-[#a3341f] text-xs mt-1.5">{errors.email.message}</p>}
+      </div>
 
-      <textarea
-        {...register("message")}
-        placeholder="Mensaje"
-        rows={5}
-        className="border-2 border-orange-300 focus:border-red-500 focus:ring-2 focus:ring-red-300 rounded-xl p-3 transition-all duration-300 placeholder:text-gray-400 resize-none"
-      ></textarea>
-      <p className="text-red-600 text-sm">{errors.message?.message}</p>
+      <div>
+        <textarea
+          {...register("message")}
+          placeholder="Mensaje"
+          rows={5}
+          maxLength={500}
+          className={`${inputClass} resize-none`}
+        />
+        <div className="flex justify-between items-center mt-1.5">
+          <span className="text-[#a3341f] text-xs">{errors.message?.message}</span>
+          <span className="text-[#1c1410]/35 text-xs">{message.length}/500</span>
+        </div>
+      </div>
 
       <button
         type="submit"
-        className="bg-red-500 text-white font-semibold py-3 rounded-xl hover:bg-red-600 hover:scale-105 transition transform duration-300 shadow-md"
+        className="bg-[#a3341f] hover:bg-[#8a2b1a] text-[#f8f1e3] font-medium py-3.5 rounded-full transition-colors duration-300 mt-2"
       >
         Enviar
       </button>
-
-      {isSubmitSuccessful && (
-        <motion.p
-          className="text-green-600 font-medium text-center mt-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          ¡Mensaje enviado con éxito!
-        </motion.p>
-      )}
     </motion.form>
   );
 }

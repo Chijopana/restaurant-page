@@ -1,24 +1,26 @@
 import { motion } from "framer-motion";
 
-export default function MenuCard({ name, description, price, image }) {
+export default function MenuCard({ index, name, description, price, image }) {
   return (
     <motion.div
-      className="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between transition-transform transform hover:scale-105 hover:shadow-3xl"
-      whileHover={{ scale: 1.05 }}
-      transition={{ duration: 0.3 }}
+      className="bg-[#f8f1e3] rounded-2xl overflow-hidden flex flex-col border border-[#1c1410]/8 transition-shadow duration-300 hover:shadow-xl"
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25 }}
     >
       {image && (
-        <img
-          src={image}
-          alt={name}
-          className="w-full h-48 object-cover hover:brightness-110 transition duration-300"
-        />
+        <div className="relative">
+          <img src={image} alt={name} className="w-full h-44 object-cover" />
+          <span className="absolute top-3 left-3 bg-[#1c1410]/80 text-[#b8923f] font-display text-xs px-2.5 py-1 rounded-full">
+            {String(index).padStart(2, "0")}
+          </span>
+        </div>
       )}
-
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-2xl font-bold text-red-600 mb-2">{name}</h3>
-        <p className="text-gray-700 mb-4 flex-grow">{description}</p>
-        <p className="text-lg font-semibold text-gray-900">{price}</p>
+      <div className="p-5 flex flex-col flex-grow">
+        <div className="flex justify-between items-start gap-2 mb-1.5">
+          <h3 className="font-display text-lg font-medium text-[#1c1410]">{name}</h3>
+          <span className="text-[#a3341f] font-semibold whitespace-nowrap">{price}</span>
+        </div>
+        <p className="text-[#1c1410]/60 text-sm flex-grow">{description}</p>
       </div>
     </motion.div>
   );

@@ -1,41 +1,38 @@
 import ReservationForm from "../components/ReservationForm";
 import { FaCalendarAlt, FaClock, FaUserAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
+const info = [
+  { icon: FaCalendarAlt, text: "Lunes a Domingo, 12:00 - 23:00" },
+  { icon: FaClock, text: "Reserva con al menos 1 hora de antelación" },
+  { icon: FaUserAlt, text: "Mínimo 1 persona, máximo 8 por reserva" },
+  { icon: FaPhoneAlt, text: "+34 600 000 000" },
+  { icon: FaEnvelope, text: "reservas@mirestaurante.com" },
+];
+
 export default function Reservation() {
   return (
-    <section className="py-16 px-6 bg-gradient-to-br from-yellow-50 to-orange-100 min-h-screen flex flex-col items-center">
-      <h2 className="text-4xl md:text-5xl font-extrabold mb-12 text-center text-red-600 drop-shadow-lg">
+    <section className="py-24 px-6 bg-[#f8f1e3] min-h-screen">
+      <p className="uppercase tracking-[0.3em] text-[#a3341f] text-xs font-medium text-center mb-3">
+        Te esperamos
+      </p>
+      <h2 className="font-display text-4xl md:text-5xl font-medium mb-14 text-center text-[#1c1410]">
         Reserva tu mesa
       </h2>
 
-      <div className="max-w-3xl w-full grid md:grid-cols-2 gap-12 items-start">
-        {/* Formulario */}
-        <div className="bg-white rounded-3xl shadow-2xl p-8">
+      <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+        <div className="bg-white rounded-2xl shadow-xl p-8 border border-[#1c1410]/5">
           <ReservationForm />
         </div>
 
-        {/* Información de reserva */}
-        <div className="flex flex-col gap-6 text-red-700 text-lg">
-          <div className="flex items-center gap-3">
-            <FaCalendarAlt className="text-red-500 text-2xl" />
-            <p>Horario de reservas: Lunes a Domingo, 12:00 - 23:00</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaClock className="text-red-500 text-2xl" />
-            <p>Reserva con al menos 1 hora de antelación</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaUserAlt className="text-red-500 text-2xl" />
-            <p>Mínimo 1 persona, máximo 8 personas por reserva</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaPhoneAlt className="text-red-500 text-2xl" />
-            <p>Teléfono: +34 600 000 000</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <FaEnvelope className="text-red-500 text-2xl" />
-            <p>Email: reservas@mirestaurante.com</p>
-          </div>
+        <div className="flex flex-col gap-5 pt-2">
+          {info.map(({ icon: Icon, text }, i) => (
+            <div key={i} className="flex items-center gap-4">
+              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-[#a3341f]/10 text-[#a3341f] shrink-0">
+                <Icon size={15} />
+              </span>
+              <p className="text-[#1c1410]/75 text-sm">{text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

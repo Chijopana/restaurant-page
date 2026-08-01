@@ -3,53 +3,41 @@ import { Link } from "react-router-dom";
 
 export default function Hero() {
   return (
-    <section className="relative h-screen flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url('/src/assets/images/restaurant.jpg')" }}>
-      {/* Overlay degradado para mejor contraste y dinamismo */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-red-600/40 to-yellow-400/20"></div>
+    <section
+      className="relative h-screen flex items-end bg-cover bg-center"
+      style={{ backgroundImage: "url('/src/assets/images/restaurant.jpg')" }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410] via-[#1c1410]/60 to-[#1c1410]/10" />
 
       <motion.div
-        initial={{ opacity: 0, y: -50 }}
+        className="relative px-6 md:px-16 pb-20 max-w-2xl"
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="relative text-center px-6 py-12 md:py-24 max-w-3xl rounded-3xl backdrop-blur-md bg-black/40 shadow-2xl"
+        transition={{ duration: 0.8 }}
       >
-        <motion.h2
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-yellow-100 mb-4 drop-shadow-xl"
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.6 }}
-        >
-          Bienvenido a <span className="text-red-500">MiRestaurante</span>
-        </motion.h2>
-
-        <motion.p
-          className="mb-8 text-lg sm:text-xl md:text-2xl text-white/90 drop-shadow-md"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-        >
-          Delicias que conquistan tu paladar y momentos que recordarás.
-        </motion.p>
-
-        <motion.div
-          className="flex justify-center gap-4 flex-wrap"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-        >
+        <p className="uppercase tracking-[0.3em] text-[#b8923f] text-xs font-medium mb-4">
+          Cocina italiana · Desde 2010
+        </p>
+        <h2 className="font-display text-5xl sm:text-6xl md:text-7xl font-medium text-[#f8f1e3] leading-[1.05] mb-6">
+          Mi<span className="text-[#a3341f]">Restaurante</span>
+        </h2>
+        <p className="text-[#f8f1e3]/80 text-lg mb-8 max-w-md">
+          Ingredientes frescos, recetas de siempre y una mesa que te espera.
+        </p>
+        <div className="flex gap-4 flex-wrap">
           <Link
             to="/reservation"
-            className="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105"
+            className="bg-[#a3341f] hover:bg-[#8a2b1a] text-[#f8f1e3] font-medium py-3 px-7 rounded-full transition-colors duration-300"
           >
             Reserva tu mesa
           </Link>
           <Link
             to="/menu"
-            className="bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105"
+            className="border border-[#f8f1e3]/40 hover:border-[#f8f1e3] text-[#f8f1e3] font-medium py-3 px-7 rounded-full transition-colors duration-300"
           >
-            Ver Menú
+            Ver menú
           </Link>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );
