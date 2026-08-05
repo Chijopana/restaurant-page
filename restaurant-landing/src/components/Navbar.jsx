@@ -7,6 +7,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menú" },
   { to: "/reservation", label: "Reserva" },
+  { to: "/reviews", label: "Opiniones" },
   { to: "/contact", label: "Contacto" },
 ];
 
@@ -23,12 +24,12 @@ export default function Navbar() {
 
   return (
     <nav
-  className={`fixed w-full z-30 transition-all duration-300 border-b ${
-    scrolled
-      ? "bg-[#f8f1e3] border-[#1c1410]/10 shadow-sm"
-      : "bg-[#1c1410]/35 backdrop-blur-md border-white/10"
-  }`}
->
+      className={`fixed w-full z-30 transition-all duration-300 border-b ${
+        scrolled
+          ? "bg-[#f8f1e3] border-[#1c1410]/10 shadow-sm"
+          : "bg-[#1c1410]/35 backdrop-blur-md border-white/10"
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-10 py-4">
         <Link
           to="/"
